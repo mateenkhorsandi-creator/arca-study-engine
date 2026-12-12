@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arca — Your personal study engine</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%237064bd'/%3E%3Cpath d='M9 11h14v12H9zM12 8v3M20 8v3M9 15h14' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Arca home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v13h-15z"/><path d="M8 5.5V3m8 2.5V3M4.5 9.5h15"/></svg>
+      </span>
+      <span>arca</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary navigation">
+      <button class="nav-item active" data-view="home">
+        <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-view="guides">
+        <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21z"/><path d="M4 18.5A2.5 2.5 0 016.5 16H20"/></svg>
+        <span>My guides</span>
+        <span class="count">3</span>
+      </button>
+      <button class="nav-item" data-view="tests">
+        <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v4l-5 12a2 2 0 002 2h10a2 2 0 002-2L14 7V3"/><path d="M7 14h10"/></svg>
+        <span>Tests</span>
+      </button>
+      <button class="nav-item" data-view="progress">
+        <svg viewBox="0 0 24 24"><path d="M4 19V9m5 10V5m6 14v-7m5 7V3"/></svg>
+        <span>Progress</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="nav-item" id="settingsBtn">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.6v.2H12V20a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1L7.2 17l.1-.1a1.7 1.7 0 00.3-1.9A1.7 1.7 0 006 14H5.8v-3H6a1.7 1.7 0 001.6-1 1.7 1.7 0 00-.3-1.9L7.2 8l1.8-1.8.1.1a1.7 1.7 0 001.9.3A1.7 1.7 0 0012 5V4.8h3V5a1.7 1.7 0 001 1.6 1.7 1.7 0 001.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.6 1h.2v3H21a1.7 1.7 0 00-1.6 1z"/></svg>
+        <span>Settings</span>
+      </button>
+      <button class="profile" id="profileBtn">
+        <span class="avatar">MK</span>
+        <span class="profile-copy"><strong>Maya Kim</strong><small>Student</small></span>
+        <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-copy">
+        <p id="dateLabel">Saturday, December 12</p>
+        <h1 id="pageTitle">Good afternoon, Maya</h1>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 00-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+          <span class="notification-dot"></span>
+        </button>
+        <button class="primary-button" id="takeTestBtn">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          Take a test
+        </button>
+      </div>
+    </header>
+
+    <section class="content" id="homeView">
+      <article class="hero-card">
+        <div class="hero-copy">
+          <span class="eyebrow">TODAY'S FOCUS</span>
+          <h2>Build confidence,<br>one concept at a time.</h2>
+          <p>Take a quick assessment and get a study guide made for exactly where you are.</p>
+          <button class="hero-button" id="heroTestBtn">Find my level <svg viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></svg></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="book-stack">
+            <div class="book book-one"></div>
+            <div class="book book-two"></div>
+            <div class="book book-three"></div>
+          </div>
+          <div class="spark spark-one">✦</div>
+          <div class="spark spark-two">✦</div>
+          <div class="spark spark-three">✦</div>
+        </div>
+      </article>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">START HERE</p>
+          <h2>What are you studying?</h2>
+        </div>
+        <button class="text-button">View all subjects <svg viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></svg></button>
+      </div>
+
+      <div class="subject-grid">
+        <button class="subject-card mathematics" data-subject="Mathematics">
+          <span class="subject-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></span>
+          <span class="subject-text"><strong>Mathematics</strong><small>12 topics</small></span>
+          <span class="subject-arrow">›</span>
+        </button>
+        <button class="subject-card science" data-subject="Science">
+          <span class="subject-icon"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7.5 16h9"/></svg></span>
+          <span class="subject-text"><strong>Science</strong><small>9 topics</small></span>
+          <span class="subject-arrow">›</span>
+        </button>
+        <button class="subject-card language" data-subject="Languages">
+          <span class="subject-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>
+          <span class="subject-text"><strong>Languages</strong><small>8 topics</small></span>
+          <span class="subject-arrow">›</span>
+        </button>
+      </div>
+
+      <div class="lower-grid">
+        <section class="recent-panel">
+          <div class="panel-heading">
+            <h2>Recent guides</h2>
+            <button class="text-button">View all</button>
+          </div>
+          <button class="guide-row">
+            <span class="guide-icon math-mini">∑</span>
+            <span class="guide-info"><strong>Quadratic equations</strong><small>Mathematics · Updated today</small></span>
+            <span class="progress-ring" style="--progress: 72"><span>72%</span></span>
+            <span class="row-arrow">›</span>
+          </button>
+          <button class="guide-row">
+            <span class="guide-icon science-mini">⚗</span>
+            <span class="guide-info"><strong>Cell structure</strong><small>Science · Updated yesterday</small></span>
+            <span class="progress-ring" style="--progress: 48"><span>48%</span></span>
+            <span class="row-arrow">›</span>
+          </button>
+        </section>
+
+        <section class="streak-panel">
+          <div class="streak-top">
+            <div>
+              <p class="eyebrow">YOUR STREAK</p>
+              <h2><strong>5</strong> days</h2>
+            </div>
+            <span class="flame">◆</span>
+          </div>
+          <div class="week">
+            <span><i>M</i><b class="done">✓</b></span>
+            <span><i>T</i><b class="done">✓</b></span>
+            <span><i>W</i><b class="done">✓</b></span>
+            <span><i>T</i><b class="done">✓</b></span>
+            <span><i>F</i><b class="done">✓</b></span>
+            <span><i>S</i><b class="today"></b></span>
+            <span><i>S</i><b></b></span>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="content view-hidden" id="guidesView">
+      <div class="empty-view">
+        <span class="empty-icon">Aa</span>
+        <h2>Your personalized guides</h2>
+        <p>Complete a level test to create a study guide tailored to you.</p>
+        <button class="primary-button" id="emptyTestBtn">Take a test</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="testModal" role="dialog" aria-modal="true" aria-labelledby="testTitle">
+    <div class="test-modal">
+      <button class="modal-close" id="closeTest" aria-label="Close">×</button>
+      <div class="modal-progress"><span id="modalProgress"></span></div>
+      <div id="testStepOne">
+        <p class="eyebrow">LEVEL CHECK</p>
+        <h2 id="testTitle">Choose a subject</h2>
+        <p class="modal-lead">We'll ask a few short questions and build a guide around your level.</p>
+        <div class="subject-options">
+          <button data-modal-subject="Mathematics"><span>∑</span>Mathematics</button>
+          <button data-modal-subject="Science"><span>⚗</span>Science</button>
+          <button data-modal-subject="Languages"><span>Aa</span>Languages</button>
+        </div>
+      </div>
+      <div class="quiz-step" id="quizStep">
+        <div class="quiz-meta"><span id="quizSubject">Mathematics</span><span id="questionCount">Question 1 of 3</span></div>
+        <h2 id="questionText">Solve for x: 2x + 6 = 14</h2>
+        <div class="answers" id="answers"></div>
+      </div>
+      <div class="results-step" id="resultsStep">
+        <span class="result-badge">LEVEL FOUND</span>
+        <div class="result-score"><span id="scoreValue">80</span><small>/100</small></div>
+        <h2>You're at an intermediate level</h2>
+        <p>Your guide will focus on building fluency and strengthening the concepts you missed.</p>
+        <button class="primary-button" id="createGuideBtn">Create my study guide</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Your personalized guide is ready</div>
+  <script src="app.js"></script>
+</body>
+</html>
